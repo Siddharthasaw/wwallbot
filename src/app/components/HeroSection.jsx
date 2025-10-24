@@ -1,78 +1,3 @@
-// "use client";
-
-
-
-
-// export default function HeroSection() {
-//   return (
-//     <section className="relative min-h-[580px] flex items-center justify-center overflow-hidden">
-//       {/* Background Video */}
-//       <video
-//         className="absolute inset-0 w-full h-full object-cover z-0 "
-//         src="/Hero_Video_Generation_Trading_Bull.mp4"            // Replace with your video file in /public
-//         autoPlay
-//         loop
-//         muted
-//         playsInline
-//       />
-
-//       {/* Overlay */}
-//       <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/20 z-10"></div>
-
-//       {/* Content */}
-//       <div className="relative z-20 text-center max-w-6xl mx-auto flex flex-col gap-3">
-
-// <h2
-//   className="w-fit mx-auto inline-block px-2 py-1 text-[14px] sm:text-md font-semibold mb-6
-//   text-[#fff] border border-[#4d63e3] rounded-full
-//   backdrop-blur-md bg-white/10"
-// >
-//   Regulated. Transparent. Built for Traders
-// </h2>
-
-        
-//         <h1 className="text-4xl sm:text-6xl font-bold text-white mb-4">
-//           Trade Smarter. Grow Faster. <span className="text-[#ffd708] drop-shadow-[0_0_10px_#ffd700] drop-shadow-[0_0_20px_#ffae00]">Dominate Global Markets</span> with <span className="drop-shadow-[0_0_10px_#ffd700] drop-shadow-[0_0_20px_#ffae00] text-[#ffd708]">Wwallbot</span> 
-
-//         </h1>
-        
-//         <p className="text-white-900 text-lg font-medium mb-8">
-//           Experience next-generation trading with lightning-fast execution, tight spreads, and AI-powered insights — trusted by traders worldwide.
-//         </p>
-//         <form className="flex flex-col sm:flex-row items-center justify-center gap-10">
-          
-//  <button
-//             type="submit"
-//             className="bg-[#4d63e3] border border-white-200 text-white font-semibold rounded-md py-4 px-15 shadow hover:bg-[#111924] transition cursor-pointer"
-//           >
-//             Open Live Account
-//           </button>
-
-//           <button
-//             type="submit"
-//             className="bg-[#111924] border border-white-200 text-white font-semibold  rounded-md py-4 px-15 shadow hover:bg-[#4d63e3] transition cursor-pointer"
-//           >
-//             Explore Platforms
-//           </button>
-//         </form>
-
-        
-//       </div>
-
-//       {/* Floating CTA badge */}
-//       <div className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-30">
-//         <div className="bg-[#111924] border border-white-200 text-white font-semibold py-2 px-4 rounded-l-full shadow rotate-90">
-//           Trade live & win big prizes
-//         </div>
-//       </div>
-
-   
-
-//     </section>
-//   );
-// }
-
-
 "use client";
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
@@ -87,6 +12,7 @@ function distance(x1, y1, x2, y2) {
 export default function HeroSection() {
   const gridRef = useRef();
   const [ripple, setRipple] = useState({ x: -1, y: -1, t: 0 });
+  const [showVideo, setShowVideo] = useState(false);
 
   // Dot placement logic
   const W = 1920; // SVG width reference for scaling (large screens)
@@ -169,11 +95,21 @@ export default function HeroSection() {
           Experience next-generation trading with lightning-fast execution, tight spreads, and AI-powered insights — trusted by traders worldwide.
         </p>
         <form className="flex flex-col sm:flex-row items-center justify-center gap-10">
-          <button type="submit" className="bg-[#4d63e3] border border-white-200 text-white font-semibold rounded-md py-4 px-15 shadow hover:bg-[#111924] transition cursor-pointer">
+          <button 
+            type="submit" 
+            className="bg-[#4d63e3] border border-white-200 text-white font-semibold rounded-md py-4 px-15 shadow hover:bg-[#111924] transition cursor-pointer"
+          >
             Open Live Account
           </button>
-          <button type="submit" className="bg-[#111924] border border-white-200 text-white font-semibold rounded-md py-4 px-15 shadow hover:bg-[#4d63e3] transition cursor-pointer">
-            Explore Platforms
+          <button 
+            type="button" 
+            onClick={() => setShowVideo(true)}
+            className="bg-[#111924] border border-white-200 text-white font-semibold rounded-md py-4 px-15 shadow hover:bg-[#4d63e3] transition cursor-pointer flex items-center"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
+            </svg>
+            Watch Now
           </button>
         </form>
       </div>
@@ -184,6 +120,33 @@ export default function HeroSection() {
           Trade live & win big prizes
         </div>
       </div>
+
+      {/* Video Modal */}
+      {showVideo && (
+        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" onClick={() => setShowVideo(false)}>
+          <div className="relative max-w-4xl w-full" onClick={e => e.stopPropagation()}>
+            <button 
+              className="absolute -top-10 right-0 text-white text-xl"
+              onClick={() => setShowVideo(false)}
+            >
+              ✕
+            </button>
+            <div className="aspect-video bg-black rounded-lg overflow-hidden">
+              <iframe 
+                width="100%" 
+                height="100%" 
+                src="https://www.youtube.com/embed/FmeH53G8hT8?autoplay=1" 
+                title="YOFOREX - A Detailed Overview - AI Advanced EA Trading" 
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerPolicy="strict-origin-when-cross-origin" 
+                allowFullScreen
+                className="w-full h-full"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -3,7 +3,12 @@ import HeroSection from "./components/HeroSection";
 import AdvancedCarousel from "./components/AdvancedCarousel";
 import PowerfulPlatformSection from "./components/PeaceOfMindSection";
 import FeaturesSection from "./components/FeaturesSection";
-import RealAccountManagement from "./components/RealAccountManagement";
+import ReviewSection from "./components/ReviewSection";
+import FaqSection from "./components/FaqSection";
+import TradingCoursesSection from "./components/TradingCoursesSection";
+
+
+
 
 
 
@@ -19,9 +24,17 @@ export default function Home() {
 
       <FeaturesSection/>
 
+      <TradingCoursesSection />
+
        <PowerfulPlatformSection/>
 
-     <RealAccountManagement/>
+        
+        <ReviewSection />
+
+        <FaqSection />
+
+
+     
 
     
 
