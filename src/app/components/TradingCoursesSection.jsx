@@ -109,7 +109,6 @@ const TradingCoursesSection = () => {
               ))}
             </div>
             
-          
           </div>
         </div>
       </div>

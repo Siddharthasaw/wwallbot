@@ -6,6 +6,8 @@ import FeaturesSection from "./components/FeaturesSection";
 import ReviewSection from "./components/ReviewSection";
 import FaqSection from "./components/FaqSection";
 import TradingCoursesSection from "./components/TradingCoursesSection";
+import BlogSection from "./components/BlogSection";
+
 
 
 
@@ -33,6 +35,7 @@ export default function Home() {
 
         <FaqSection />
 
+       <BlogSection />
 
      
 

@@ -89,7 +89,7 @@ export default function HeroSection() {
         </h2>
         <h1 className="text-4xl sm:text-6xl font-bold text-[#181818] mb-4">
           Trade Smarter. Grow Faster.{" "}
-          <span className="text-[#4d63e3] drop-shadow-[0_0_30px_#4d63e3]">Dominate Global Markets</span> with <span className="drop-shadow-[0_0_30px_#4d63e3] text-[#4d63e3]">Wwallbot</span>
+          <span className="text-[#4d63e3] drop-shadow-[0_0_30px_#4d63e3]">Dominate Global Markets</span> with <span className="drop-shadow-[0_0_30px_#4d63e3] text-[#4d63e3]">YoForex</span>
         </h1>
         <p className="text-gray-800 text-lg font-medium mb-8">
           Experience next-generation trading with lightning-fast execution, tight spreads, and AI-powered insights — trusted by traders worldwide.
