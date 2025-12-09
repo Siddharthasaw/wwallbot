@@ -123,7 +123,7 @@ function ReviewCard({ name, avatarColor, title, text, stars, date, location, inf
 
 export default function ReviewSection() {
   return (
-    <section className="w-full py-20 bg-[#f9fafb] px-2 border">
+    <section className="w-full py-20 bg-[#f9fafb] px-2 border-b border-gray-200">
       <div className="max-w-7xl mx-auto mb-8 text-center">
         <div className="flex flex-col sm:flex-row gap-2 items-center justify-center mb-1 bg-[#111924] w-fit mx-auto inline-block rounded-full border   ">
           <span className="inline-flex  rounded px-2 py-1">

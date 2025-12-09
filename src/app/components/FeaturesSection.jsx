@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 function HighlightsList({ highlights }) {
   return (
@@ -23,81 +24,84 @@ export default function ServicesSection() {
   const cards = [
     {
       title: "VIP Signals",
-      description: "Get daily premium trading signals, team-reviewed strategies, and access to our expert community.",
+      description: "Join our exclusive VIP community with 4-8 daily signals, team-reviewed strategies from 14 expert analysts, and real-time market insights.",
       icon: "🎯",
+      link: "/services/vip-signals",
       hoverContent: {
         title: "VIP Signals",
         highlights: [
-          { icon: "📬", text: "Receive 4–8 signals daily (trading days)" },
+          { icon: "📬", text: "4–8 premium signals daily (trading days)" },
           { icon: "📊", text: "Advanced chart analysis & premium tools" },
           { icon: "💬", text: "Private group chat for live insights" },
           { icon: "🤝", text: "Collaborative, experienced trader community" },
-          { icon: "💸", text: "Pricing: $120/mo, $550/year, $1200 lifetime" },
-          { icon: "🧠", text: "Team of 14 analysts, signals are team reviewed" }
+          { icon: "💸", text: "Flexible pricing: monthly, yearly, lifetime" },
+          { icon: "🧠", text: "Team of 14 analysts, signals reviewed" }
         ]
       }
     },
     {
       title: "Prop Firm Passing",
-      description: "Guaranteed pass, high-frequency prop firm evaluation—100% success or your money back.",
+      description: "100% pass guarantee with our HFT Expert Advisors. Full refund if unsuccessful — zero risk for you.",
       icon: "🏆",
+      link: "/services/prop-firm-passing",
       hoverContent: {
         title: "Prop Firm Passing (10–30 Days)",
         highlights: [
           { icon: "⚡", text: "100% pass rate with HFT EAs" },
-          { icon: "🔄", text: "Refund policy—zero risk to you" },
-          { icon: "🌍", text: "Covers major prop firms: Nova, Infinity, Limitless, Pro Forex, Msolution, and more" },
-          { icon: "🛠️", text: "Custom support for all HFT-friendly prop firms" },
-          { icon: "💰", text: "Affordable all-inclusive fee" },
+          { icon: "🔄", text: "Full refund policy—zero risk to you" },
+          { icon: "🌍", text: "Covers: Nova, Infinity, Limitless, Pro Forex, Msolution" },
+          { icon: "🛠️", text: "Custom support for all HFT-friendly firms" },
+          { icon: "💰", text: "Affordable all-inclusive pricing" },
           { icon: "👨‍💻", text: "Full transparency, real-time updates" }
         ]
       }
     },
     {
       title: "Real Account Management",
-      description: "AI-driven account management, advanced risk controls, and supervised trading for serious results.",
+      description: "Let our AI + expert traders manage your account with strict risk controls, targeting consistent weekly profits.",
       icon: "📊",
-      mobileImage: "/Mobile_Phones_OFM.png", // Replace with your mockup!
+      mobileImage: "/Mobile_Phones_OFM.png",
+      link: "/services/real-account-management",
       hoverContent: {
         title: "Real Account Management",
         highlights: [
-          { icon: "🔢", text: "Only 5 slots available" },
-          { icon: "💰", text: "Minimum deposit $300 ($500+ recommended)" },
+          { icon: "🔢", text: "Limited slots available for quality service" },
+          { icon: "💰", text: "Flexible minimum deposit requirements" },
           { icon: "🤖", text: "AI software + expert trader oversight" },
-          { icon: "🎯", text: "Manual trade placement, auto trail SL, profit hunting" },
-          { icon: "🛡️", text: "No loss (tight SL 1:2), 3–5 trades/day" },
-          { icon: "🔗", text: "Join via IB link; 50–50 profit share" },
-          { icon: "📈", text: "Weekly 100% profit target" },
-          { icon: "⚡", text: "Low latency premium server, proxy: $5/each" }
+          { icon: "🎯", text: "Manual trade placement, auto trail SL" },
+          { icon: "🛡️", text: "Strict risk management, 3–5 trades/day" },
+          { icon: "📈", text: "Competitive profit-sharing model" }
         ]
       }
     },
     {
       title: "Automated Trading Solutions",
-      description: "AI-powered trading bots, expert advisors, indicators, and full automation for every style.",
+      description: "Cutting-edge MQL5 bots, Expert Advisors, HFT systems, and custom indicators for MT4/MT5.",
       icon: "🤖",
+      link: "/services/automated-trading",
       hoverContent: {
         title: "Automated Trading Solutions",
         highlights: [
           { icon: "📈", text: "Advanced market indicators" },
           { icon: "🧑‍💻", text: "Expert Advisors for MT4/MT5" },
-          { icon: "💠", text: "MQL5 custom bots" },
+          { icon: "💠", text: "Custom MQL5 bot development" },
           { icon: "🥇", text: "Gold, arbitrage, binary strategy bots" },
-          { icon: "🧊", text: "Drawdown minimization, arbitrage EAs" },
-          { icon: "⚡", text: "High-frequency trading EAs & full systems" }
+          { icon: "🧊", text: "Drawdown minimization systems" },
+          { icon: "⚡", text: "High-frequency trading EAs" }
         ]
       }
     },
     {
-      title: "One to One Consultation",
-      description: "Live personal trading sessions, real-time coaching, and strategy feedback by pros.",
+      title: "One-to-One Consultation",
+      description: "Daily live sessions with pro traders, personalized feedback, and exclusive Q&A to elevate your skills.",
       icon: "👤",
+      link: "/services/one-to-one-consultation",
       hoverContent: {
-        title: "One to One Consultation",
+        title: "One-to-One Consultation",
         highlights: [
           { icon: "📅", text: "Daily live trading sessions" },
-          { icon: "💡", text: "Interactive, ask pros, live Q&A" },
-          { icon: "🔍", text: "Pro-level insights, advanced risk management" },
+          { icon: "💡", text: "Interactive Q&A with pros" },
+          { icon: "🔍", text: "Pro-level insights, risk management" },
           { icon: "⚙️", text: "Watch execution, learn hands-on" },
           { icon: "📬", text: "Personal feedback and direct support" }
         ]
@@ -108,16 +112,17 @@ export default function ServicesSection() {
   return (
     <section className="w-full py-16 px-6 md:px-16 bg-[#f9fafb]">
       <div className="flex flex-col justify-center items-center gap-2 py-8">
-        <h4 className="w-fit mx-auto inline-block px-2 py-1 text-[12px] sm:text-md font-semibold mb-2 text-[#ffff] border border-[#0ab1fd] rounded-full backdrop-blur-md bg-[#111924]">
+        <h4 className="w-fit mx-auto inline-block px-4 py-1.5 text-[12px] sm:text-md font-semibold mb-2 text-[#ffff] border border-[#0ab1fd] rounded-full backdrop-blur-md bg-[#111924]">
           Our Services
         </h4>
-        <h2 className="text-[#111924] text-[35px] font-semibold">
+        <h2 className="text-[#111924] text-3xl sm:text-[35px] font-semibold text-center">
           Unlock Global Trading Opportunities
         </h2>
-        <p className="text-[#111924] text-lg text-center max-w-2xl">
-          Wwalbot offers expert-driven, end-to-end trading solutions for traders at every level—scalpers, day traders, long-term investors, and automation enthusiasts.
+        <p className="text-[#555] text-lg text-center max-w-2xl">
+          Expert-driven, end-to-end trading solutions for traders at every level — scalpers, day traders, long-term investors, and automation enthusiasts.
         </p>
       </div>
+      
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-7xl mx-auto">
         {/* LEFT COLUMN */}
         <div className="flex flex-col gap-6 justify-center">
@@ -134,9 +139,9 @@ export default function ServicesSection() {
                   <div className="text-4xl mb-2">{cards[idx].icon}</div>
                   <h3 className="font-bold text-lg mb-2 text-white">{cards[idx].title}</h3>
                   <p className="text-[#f9fafb] text-sm mb-3">{cards[idx].description}</p>
-                  <button className="mt-2 bg-[#7e8ff5] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#5a7fd8] transition-colors duration-500">
+                  <Link href={cards[idx].link} className="mt-2 inline-block bg-[#7e8ff5] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#5a7fd8] transition-colors duration-500">
                     Learn More
-                  </button>
+                  </Link>
                 </div>
                 {/* Hover Details */}
                 <div className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${hovered === idx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
@@ -150,9 +155,9 @@ export default function ServicesSection() {
                     <div className="text-[#f9fafb] text-sm flex-grow overflow-y-auto max-h-44 pr-2 scrollbar-thin scrollbar-thumb-[#7e8ff5] scrollbar-track-transparent">
                       <HighlightsList highlights={cards[idx].hoverContent.highlights} />
                     </div>
-                    <button className="mt-3 bg-gradient-to-r from-[#7e8ff5] to-[#5a7fd8] text-white px-5 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity duration-500 shadow-md">
+                    <Link href={cards[idx].link} className="mt-3 inline-block bg-gradient-to-r from-[#7e8ff5] to-[#5a7fd8] text-white px-5 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity duration-500 shadow-md">
                       Learn More
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -180,11 +185,11 @@ export default function ServicesSection() {
                 height={400}
                 priority
               />
-              <button className="mt-6 bg-[#111924] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#7e8ff5] transition-colors duration-500">
+              <Link href={cards[2].link} className="mt-6 inline-block bg-[#111924] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#7e8ff5] transition-colors duration-500">
                 Learn More
-              </button>
+              </Link>
             </div>
-            {/* Hover Content - NO IMAGE */}
+            {/* Hover Content */}
             <div className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${hovered === 2 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
               <h3 className="font-bold text-lg text-white mb-2 flex items-center justify-center">
                 <span className="w-10 h-10 rounded-full bg-[#111924] flex items-center justify-center mr-2 text-2xl">{cards[2].icon}</span>
@@ -193,9 +198,9 @@ export default function ServicesSection() {
               <div className="text-[#f9fafb] text-sm w-full flex-grow overflow-y-auto max-h-44 pr-2 scrollbar-thin scrollbar-thumb-[#7e8ff5] scrollbar-track-transparent">
                 <HighlightsList highlights={cards[2].hoverContent.highlights} />
               </div>
-              <button className="mt-3 bg-white text-[#111924] px-5 py-2 rounded-lg font-medium hover:bg-[#5a7fd8] hover:text-white transition">
+              <Link href={cards[2].link} className="mt-3 inline-block bg-white text-[#111924] px-5 py-2 rounded-lg font-medium hover:bg-[#5a7fd8] hover:text-white transition">
                 Learn More
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -214,9 +219,9 @@ export default function ServicesSection() {
                   <div className="text-4xl mb-2">{cards[idx].icon}</div>
                   <h3 className="font-bold text-lg mb-2 text-white">{cards[idx].title}</h3>
                   <p className="text-[#f9fafb] text-sm mb-3">{cards[idx].description}</p>
-                  <button className="mt-2 bg-[#7e8ff5] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#5a7fd8] transition-colors duration-500">
+                  <Link href={cards[idx].link} className="mt-2 inline-block bg-[#7e8ff5] text-white px-5 py-2 rounded-lg font-medium hover:bg-[#5a7fd8] transition-colors duration-500">
                     Learn More
-                  </button>
+                  </Link>
                 </div>
                 <div className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${hovered === idx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
                   <div className="h-full flex flex-col">
@@ -229,9 +234,9 @@ export default function ServicesSection() {
                     <div className="text-[#f9fafb] text-sm flex-grow overflow-y-auto max-h-44 pr-2 scrollbar-thin scrollbar-thumb-[#7e8ff5] scrollbar-track-transparent">
                       <HighlightsList highlights={cards[idx].hoverContent.highlights} />
                     </div>
-                    <button className="mt-3 bg-gradient-to-r from-[#7e8ff5] to-[#5a7fd8] text-white px-5 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity duration-500 shadow-md">
+                    <Link href={cards[idx].link} className="mt-3 inline-block bg-gradient-to-r from-[#7e8ff5] to-[#5a7fd8] text-white px-5 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity duration-500 shadow-md">
                       Learn More
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
